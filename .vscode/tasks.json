@@ -1,0 +1,151 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    // ========== BUILD TASKS ==========
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/DocumentExtractor.sln",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary;ForceNoAlign"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Build with Full Analysis",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/DocumentExtractor.sln",
+        "/p:EnforceCodeStyleInBuild=true",
+        "/p:TreatWarningsAsErrors=true",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary;ForceNoAlign"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "build"
+    },
+    {
+      "label": "Clean",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "clean",
+        "${workspaceFolder}/DocumentExtractor.sln",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary;ForceNoAlign"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+
+    // ========== RUN TASKS ==========
+    {
+      "label": "Start Console App",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run"],
+      "options": {
+        "cwd": "${workspaceFolder}/src/DocumentExtractor.Console"
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      }
+    },
+    {
+      "label": "Start Web API",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run"],
+      "options": {
+        "cwd": "${workspaceFolder}/src/DocumentExtractor.Api"
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      }
+    },
+    {
+      "label": "Start Web API (Watch Mode)",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["watch", "run"],
+      "options": {
+        "cwd": "${workspaceFolder}/src/DocumentExtractor.Api"
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "isBackground": true
+    },
+
+    // ========== TEST TASKS ==========
+    {
+      "label": "Run Tests",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "test",
+        "${workspaceFolder}/DocumentExtractor.sln",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary;ForceNoAlign"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+
+    // ========== FORMATTING TASKS ==========
+    {
+      "label": "Format Current File",
+      "command": "bash",
+      "type": "shell",
+      "args": ["-c", "${workspaceFolder}/.vscode/format-cs.sh ${file}"],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "Format All C# Files",
+      "command": "bash",
+      "type": "shell",
+      "args": [
+        "-c",
+        "find ${workspaceFolder}/src ${workspaceFolder}/tests -name \"*.cs\" -type f -exec ${workspaceFolder}/.vscode/format-cs.sh {} \\;"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

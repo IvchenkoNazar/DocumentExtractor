@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DocumentExtractor.Core</RootNamespace>
+    <AssemblyName>DocumentExtractor.Core</AssemblyName>
+    <Description>Core domain layer containing models, interfaces, and business logic</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- No external dependencies - Pure domain layer -->
+  </ItemGroup>
+
+</Project>

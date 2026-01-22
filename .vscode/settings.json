@@ -1,0 +1,49 @@
+{
+  // Editor Settings
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "editor.formatOnType": false,
+
+  // File Settings
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.trimFinalNewlines": true,
+
+  // C# Specific Settings
+  "[csharp]": {
+    "editor.defaultFormatter": "anysphere.csharp",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  // JSON Settings
+  "[json]": {
+    "editor.formatOnSave": true
+  },
+
+  // Markdown Settings
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false,
+    "editor.formatOnSave": true
+  },
+
+  // XML Settings (for .csproj files)
+  "[xml]": {
+    "editor.formatOnSave": true
+  },
+
+  // Cursor C# Settings
+  "csharp.format.enabled": true,
+  "csharp.format.organizeImportsOnFormat": true,
+
+  // Exclude from file watching (performance)
+  "files.watcherExclude": {
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "**/.git/**": true,
+    "**/node_modules/**": true
+  }
+}

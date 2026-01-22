@@ -1,0 +1,55 @@
+<Project>
+  <PropertyGroup>
+    <!-- Language Version -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Build Configuration -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- Code Analysis -->
+    <AnalysisMode>All</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+
+    <!-- Warnings as Errors (in Release mode) -->
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+
+    <!-- Documentation -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn> <!-- Missing XML comment for publicly visible type or member -->
+
+    <!-- Suppress Conflicting Analyzer Rules -->
+    <NoWarn>$(NoWarn);CA1515</NoWarn> <!-- Consider making public types internal -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn> <!-- Identifiers should not contain underscores -->
+    <NoWarn>$(NoWarn);IDE0040</NoWarn> <!-- Add accessibility modifiers -->
+    <NoWarn>$(NoWarn);SA1101</NoWarn> <!-- Prefix local calls with this -->
+    <NoWarn>$(NoWarn);SA1309</NoWarn> <!-- Field names should not begin with underscore -->
+
+    <!-- Package Information -->
+    <Authors>Nazar</Authors>
+    <Company>Nazar Ivchenko</Company>
+    <Product>Document Extractor</Product>
+    <Copyright>Copyright © 2026</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- Code Quality Analyzers -->
+  <ItemGroup>
+    <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.18.0.131500">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- StyleCop Configuration -->
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" Link="stylecop.json" />
+  </ItemGroup>
+</Project>
